@@ -199,10 +199,12 @@
 			<artifactId>tika-core</artifactId>
 			<version>1.18</version>
 		</dependency>
+		<!-- Temporarily commented out due to dependency resolution issues
 		<dependency>
 			<groupId>com.github.kirill-grouchnikov</groupId>
 			<artifactId>radiance</artifactId>
 			<version>master-SNAPSHOT</version>
 		</dependency>
+		-->
 	</dependencies>
 </project>

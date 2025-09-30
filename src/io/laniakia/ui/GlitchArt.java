@@ -134,7 +134,7 @@ public class GlitchArt extends JFrame
 				try
 				{
 					JFrame.setDefaultLookAndFeelDecorated(true);
-					UIManager.setLookAndFeel("org.pushingpixels.substance.api.skin.SubstanceGraphiteAquaLookAndFeel");
+					UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 					GlitchArt frame = new GlitchArt();
 					frame.setVisible(true);
 					Image icon = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB_PRE);
@@ -152,7 +152,7 @@ public class GlitchArt extends JFrame
 	 */
 	public GlitchArt()
 	{
-		setResizable(false);
+		setResizable(true);
 		setTitle("Glitch Kernel");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 957, 530);
@@ -226,7 +226,7 @@ public class GlitchArt extends JFrame
 		lblImageRender.setBackground(Color.ORANGE);
 		try
 		{
-			UIManager.setLookAndFeel("org.pushingpixels.substance.api.skin.SubstanceGraphiteAquaLookAndFeel");
+			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 		} catch (Exception e)
 		{
 
