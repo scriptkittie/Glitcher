@@ -1,5 +1,0 @@
-2025-09-29 17:14:50.883 [AWT-EventQueue-0] DEBUG io.laniakia.ui.GlitchUIManager - Adding algorithm. GlitchType=Data-As-Sound
-2025-09-29 17:14:50.884 [AWT-EventQueue-0] DEBUG io.laniakia.ui.GlitchUIManager - Syncing slider values. refreshImage = true, algorithms=1
-2025-09-29 17:14:50.997 [AWT-EventQueue-0] DEBUG io.laniakia.algo.GlitchController - Image Format: image/png
-2025-09-29 17:14:51.075 [AWT-EventQueue-0] DEBUG io.laniakia.algo.GlitchController - Processing for algorithm: Data-As-Sound
-2025-09-29 17:14:51.453 [AWT-EventQueue-0] DEBUG io.laniakia.ui.GlitchUIManager - Reseting all panels...
