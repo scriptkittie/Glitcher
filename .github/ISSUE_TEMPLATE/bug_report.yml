@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible problem in Glitcher
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove private media and personal information before sharing logs or screenshots. A small synthetic sample is best.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the behavior and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: 1. Open… 2. Add… 3. Export…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Glitcher version
+      description: Include the release version or commit if known.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows x64
+        - Linux x64
+        - Linux ARM64
+        - macOS Intel
+        - macOS Apple Silicon
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or logs
+      render: text

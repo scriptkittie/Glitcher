@@ -1,0 +1,115 @@
+name: Build Glitcher
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows x64
+            artifact: glitcher-windows-x64
+            binary: native/target/release/glitcher.exe
+            archive: Glitcher-windows-x64.zip
+          - os: ubuntu-22.04
+            label: Linux x64
+            artifact: glitcher-linux-x64
+            binary: native/target/release/glitcher
+            archive: Glitcher-linux-x64.tar.gz
+          - os: ubuntu-22.04-arm
+            label: Linux ARM64
+            artifact: glitcher-linux-arm64
+            binary: native/target/release/glitcher
+            archive: Glitcher-linux-arm64.tar.gz
+          - os: macos-26-intel
+            label: macOS Intel
+            artifact: glitcher-macos-x64
+            binary: native/target/release/glitcher
+            archive: Glitcher-macos-x64.zip
+          - os: macos-latest
+            label: macOS Apple Silicon
+            artifact: glitcher-macos-arm64
+            binary: native/target/release/glitcher
+            archive: Glitcher-macos-arm64.zip
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        name: Install Linux windowing dependencies
+        run: sudo apt-get update && sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libwayland-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+      - name: Compile and run core checks
+        run: |
+          cargo fmt --check --manifest-path native/Cargo.toml
+          cargo test --locked --manifest-path native/Cargo.toml
+          cargo build --locked --release --manifest-path native/Cargo.toml
+      - name: Package Windows download
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path '${{ matrix.binary }}', README.MD, LICENSE -DestinationPath '${{ matrix.archive }}' -Force
+      - name: Package Linux download
+        if: runner.os == 'Linux'
+        run: tar -czf '${{ matrix.archive }}' -C native/target/release glitcher -C "$GITHUB_WORKSPACE" README.MD LICENSE
+      - name: Package macOS app bundle
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir -p package/Glitcher.app/Contents/MacOS package/Glitcher.app/Contents/Resources
+          cp '${{ matrix.binary }}' package/Glitcher.app/Contents/MacOS/glitcher
+          chmod +x package/Glitcher.app/Contents/MacOS/glitcher
+          cat > package/Glitcher.app/Contents/Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleName</key><string>Glitcher</string>
+            <key>CFBundleDisplayName</key><string>Glitcher</string>
+            <key>CFBundleIdentifier</key><string>art.glitcher.desktop</string>
+            <key>CFBundleExecutable</key><string>glitcher</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleVersion</key><string>0.1.0</string>
+            <key>CFBundleShortVersionString</key><string>0.1.0</string>
+          </dict></plist>
+          PLIST
+          cp README.MD LICENSE package/Glitcher.app/Contents/Resources/
+          ditto -c -k --sequesterRsrc --keepParent package/Glitcher.app '${{ matrix.archive }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            ${{ matrix.archive }}
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Glitcher-windows-x64.zip
+            dist/Glitcher-linux-x64.tar.gz
+            dist/Glitcher-linux-arm64.tar.gz
+            dist/Glitcher-macos-x64.zip
+            dist/Glitcher-macos-arm64.zip

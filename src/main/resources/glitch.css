@@ -1,0 +1,26 @@
+.root {
+    -fx-font-family: "Segoe UI", "Noto Sans", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #171a20;
+    -fx-text-fill: #e7eaf0;
+}
+.label { -fx-text-fill: #e7eaf0; }
+.menu-bar, .tool-bar { -fx-background-color: #20242c; -fx-border-color: #343a46; }
+.menu, .menu-item { -fx-background-color: #20242c; }
+.menu .label, .menu-item .label { -fx-text-fill: #e7eaf0; }
+.menu-item:focused, .menu-item:hover { -fx-background-color: #363e4b; }
+.button, .combo-box, .text-field {
+    -fx-background-color: #292f39;
+    -fx-text-fill: #f0f2f6;
+    -fx-border-color: #424a57;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+.button:hover { -fx-background-color: #373f4b; }
+.list-view, .list-cell, .scroll-pane, .scroll-pane > .viewport { -fx-background-color: #1b1f26; }
+.list-cell { -fx-text-fill: #e7eaf0; -fx-padding: 8px; }
+.list-cell:selected { -fx-background-color: #34445c; }
+.text-field { -fx-prompt-text-fill: #9098a6; }
+.slider .track { -fx-background-color: #434b58; }
+.slider .thumb { -fx-background-color: #75a7e8; }
+.separator *.line { -fx-border-color: #363d48; }
