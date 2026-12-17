@@ -42,6 +42,7 @@ GitHub Actions builds downloadable packages for Windows x64, Linux x64 and ARM64
 
 - `native/` — Glitcher desktop application and media processing engine.
 - `docs/` — installation, editing, and video guides.
+- `archive/java-legacy/` — original Java/JavaFX implementation, retained for historical reference and excluded from language statistics. It is not part of the active app or release builds.
 - `CHANGELOG.md` — release history.
 - `GLITCH_ART_RESEARCH.md` and `GLITCH_STYLE_ROADMAP.md` — research and ideas for future effect families.
 
