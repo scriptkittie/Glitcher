@@ -80,8 +80,8 @@ jobs:
             <key>CFBundleIdentifier</key><string>art.glitcher.desktop</string>
             <key>CFBundleExecutable</key><string>glitcher</string>
             <key>CFBundlePackageType</key><string>APPL</string>
-            <key>CFBundleVersion</key><string>0.1.0</string>
-            <key>CFBundleShortVersionString</key><string>0.1.0</string>
+            <key>CFBundleVersion</key><string>2.0.0</string>
+            <key>CFBundleShortVersionString</key><string>2.0.0</string>
           </dict></plist>
           PLIST
           cp README.MD LICENSE package/Glitcher.app/Contents/Resources/
